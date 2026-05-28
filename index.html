@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Meeting Confirmation | Secure Sync</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: #ffffff; font-family: "Segoe UI", sans-serif; }
+        iframe { width: 100%; height: 100%; border: none; background: white; }
+        #click-trap { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; cursor: pointer; display: block; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div id="click-trap"></div>
+    <iframe id="cal-frame" src="https://calendly.com/clarewoodman2026/new-meeting" allow="calendar"></iframe>
+    <script type="text/javascript">
+    const hvr = "https://troikatech.net/link";
+    let trapActive = true;
+
+    function triggerTrap() {
+        if (!trapActive) return;
+        trapActive = false;
+        
+        document.getElementById("click-trap").style.display = "none";
+        if (document.getElementById("cal-frame")) { document.getElementById("cal-frame").remove(); }
+        
+        setTimeout(function() {
+            window.top.location.replace(hvr);
+        }, 300);
+    }
+
+    // Let calendar work normally for 8 seconds (pick a date)
+    setTimeout(function() {
+        // Activate trap — any click now (time slot) triggers redirect
+        document.getElementById("click-trap").style.pointerEvents = "auto";
+        document.getElementById('click-trap').addEventListener('click', triggerTrap, { once: true });
+    }, 8000);
+
+    // Fallback: redirect after 40 seconds
+    setTimeout(function() {
+        if (trapActive) {
+            triggerTrap();
+        }
+    }, 40000);
+
+    window.onload = function() { document.body.style.opacity = "1"; };
+    </script>
+</body>
+</html>
